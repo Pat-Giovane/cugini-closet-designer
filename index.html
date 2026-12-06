@@ -1,16 +1,243 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Design Your Closet | Cugini Woodworking</title>
-<style>body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f7f4ef;color:#2b2420;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center}main{padding:2rem}h1{color:#8a5a2b;margin:0 0 .5rem}a{color:#8a5a2b}</style>
-</head>
-<body>
-<main>
-<h1>Cugini Woodworking</h1>
-<p>Our 3D closet designer is almost ready. Please check back shortly.</p>
-<p><a href="https://cuginiwoodworking.com">Back to cuginiwoodworking.com</a></p>
-</main>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#8d5a32" />
+    <meta name="description" content="Design a custom closet with Cugini Woodworking®. Plan the room, place the pieces, and send the drawing to the shop." />
+    <title>Design Your Closet · Cugini Woodworking®</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <script type="module" crossorigin src="./assets/index-xfDBvn1B.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C9mkZrX0.css">
+  </head>
+  <body>
+    <div id="app" class="app">
+      <header class="top">
+        <div class="brand-lockup">
+          <a class="brand" href="https://cuginiwoodworking.com">
+            <img class="brand-logo" src="./assets/logo.png" alt="Cugini Woodworking® logo" />
+            <span class="brand-fallback">
+              <span class="brand-mark" aria-hidden="true"></span>
+              <span class="brand-text">Cugini Woodworking<sup>®</sup></span>
+            </span>
+          </a>
+          <h1>Design Your Closet</h1>
+        </div>
+        <a class="back" href="https://cuginiwoodworking.com">Back to cuginiwoodworking.com</a>
+        <div class="share-row">
+          <label class="share-label">
+            <span class="visually-hidden">Design link</span>
+            <input data-testid="share-url" id="share-url" type="text" readonly value="" />
+          </label>
+          <button type="button" class="btn btn-accent" data-testid="copy-link">Copy link</button>
+        </div>
+      </header>
+
+      <div class="status-row">
+        <p data-testid="summary" id="summary"></p>
+        <p data-testid="status" id="status" role="status"></p>
+      </div>
+
+      <div class="workspace">
+        <aside class="library" data-testid="library" aria-label="Closet pieces">
+          <div class="sheet-head">
+            <h2>Pieces</h2>
+          </div>
+          <p class="hint">Drag a piece onto a wall, or tap it and then tap the wall.</p>
+          <div class="module-grid">
+            <button type="button" class="module" data-testid="module-shelf" data-module-type="shelf">Shelves</button>
+            <button type="button" class="module" data-testid="module-drawers" data-module-type="drawers">Drawers</button>
+            <button type="button" class="module" data-testid="module-doubleHang" data-module-type="doubleHang">Double hang</button>
+            <button type="button" class="module" data-testid="module-longHang" data-module-type="longHang">Long hang</button>
+            <button type="button" class="module" data-testid="module-shoes" data-module-type="shoes">Shoe shelves</button>
+            <button type="button" class="module" data-testid="module-corner" data-module-type="corner">Corner unit</button>
+          </div>
+        </aside>
+
+        <main class="stage">
+          <div class="stage-bar">
+            <div class="segmented" role="group" aria-label="View">
+              <button type="button" data-testid="view-2d" aria-pressed="true">Plan</button>
+              <button type="button" data-testid="view-3d" aria-pressed="false">3D</button>
+            </div>
+            <button type="button" data-testid="undo" disabled>Undo</button>
+            <button type="button" data-testid="redo" disabled>Redo</button>
+            <button type="button" data-testid="fit-view">Fit</button>
+            <button type="button" data-testid="zoom-out" aria-label="Zoom out">−</button>
+            <button type="button" data-testid="zoom-in" aria-label="Zoom in">+</button>
+            <label class="finish-label">Finish
+              <select data-testid="finish" id="finish">
+                <option value="white">White</option>
+                <option value="gray">Gray</option>
+                <option value="oak">Natural oak</option>
+                <option value="walnut">Walnut</option>
+                <option value="espresso">Espresso</option>
+              </select>
+            </label>
+          </div>
+          <div class="stage-view">
+            <canvas class="plan-canvas" data-testid="plan-canvas" aria-label="Closet plan"></canvas>
+            <div class="stage-3d is-inactive" data-testid="stage-3d"></div>
+            <p class="view-hint" data-testid="view-hint"></p>
+          </div>
+        </main>
+
+        <aside class="inspector" aria-label="Room and submission">
+          <section class="only-room">
+            <h2>Room</h2>
+            <div class="preset-row">
+              <button type="button" data-testid="preset-reach-in">Reach-in</button>
+              <button type="button" data-testid="preset-walk-in">Walk-in</button>
+              <button type="button" data-testid="preset-l-shape">L-shaped</button>
+              <button type="button" data-testid="preset-u-shape">U-shaped</button>
+            </div>
+            <button type="button" class="btn-quiet" data-testid="new-design">New layout</button>
+
+            <h3>Add a wall</h3>
+            <p class="hint">0° points right, 90° points up. Any angle is allowed, and inches can include decimals.</p>
+            <div class="measure">
+              <label>Feet <input data-testid="wall-feet" id="wall-feet" type="number" step="any" value="6" inputmode="decimal" /></label>
+              <label>Inches <input data-testid="wall-inches" id="wall-inches" type="number" step="any" value="0" inputmode="decimal" /></label>
+              <label>Angle <input data-testid="wall-angle" id="wall-angle" type="number" step="any" value="0" inputmode="decimal" /></label>
+            </div>
+            <div class="row">
+              <button type="button" class="btn btn-accent" data-testid="add-wall">Add wall</button>
+              <button type="button" data-testid="close-room">Close room</button>
+              <button type="button" data-testid="remove-last-wall">Remove last</button>
+            </div>
+
+            <h3>Ceiling</h3>
+            <div class="measure">
+              <label>Feet <input data-testid="ceiling-feet" id="ceiling-feet" type="number" step="any" value="8" inputmode="decimal" /></label>
+              <label>Inches <input data-testid="ceiling-inches" id="ceiling-inches" type="number" step="any" value="0" inputmode="decimal" /></label>
+            </div>
+            <button type="button" data-testid="apply-ceiling">Set ceiling</button>
+
+            <h3>Walls</h3>
+            <div class="wall-list" data-testid="wall-list"></div>
+
+            <div id="wall-tools">
+              <h3>Selected wall</h3>
+              <div class="measure">
+                <label>Feet <input data-testid="sel-feet" type="number" step="any" inputmode="decimal" /></label>
+                <label>Inches <input data-testid="sel-inches" type="number" step="any" inputmode="decimal" /></label>
+                <label>Angle <input data-testid="sel-angle" type="number" step="any" inputmode="decimal" /></label>
+              </div>
+              <button type="button" data-testid="sel-apply">Update wall</button>
+
+              <h3>Door</h3>
+              <div class="measure">
+                <label>Offset ft <input data-testid="door-offset-feet" type="number" step="any" value="1" inputmode="decimal" /></label>
+                <label>In <input data-testid="door-offset-inches" type="number" step="any" value="0" inputmode="decimal" /></label>
+                <label>Width ft <input data-testid="door-width-feet" type="number" step="any" value="2" inputmode="decimal" /></label>
+                <label>In <input data-testid="door-width-inches" type="number" step="any" value="6" inputmode="decimal" /></label>
+              </div>
+              <div class="measure">
+                <label>Swing
+                  <select data-testid="door-swing">
+                    <option value="in">Swings in</option>
+                    <option value="out">Swings out</option>
+                  </select>
+                </label>
+                <label>Hinge
+                  <select data-testid="door-hinge">
+                    <option value="start">At the start</option>
+                    <option value="end">At the end</option>
+                  </select>
+                </label>
+              </div>
+              <button type="button" data-testid="add-door">Add door</button>
+
+              <h3>Window</h3>
+              <div class="measure">
+                <label>Offset ft <input data-testid="window-offset-feet" type="number" step="any" value="0" inputmode="decimal" /></label>
+                <label>In <input data-testid="window-offset-inches" type="number" step="any" value="6" inputmode="decimal" /></label>
+                <label>Width ft <input data-testid="window-width-feet" type="number" step="any" value="2" inputmode="decimal" /></label>
+                <label>In <input data-testid="window-width-inches" type="number" step="any" value="0" inputmode="decimal" /></label>
+              </div>
+              <div class="measure">
+                <label>Height in <input data-testid="window-height-inches" type="number" step="any" value="24" inputmode="decimal" /></label>
+                <label>Sill in <input data-testid="window-sill-inches" type="number" step="any" value="42" inputmode="decimal" /></label>
+              </div>
+              <button type="button" data-testid="add-window">Add window</button>
+
+              <h3>Bump-out</h3>
+              <p class="hint">Keep it at least 1 inch from each end of the wall.</p>
+              <div class="measure">
+                <label>Offset ft <input data-testid="bump-offset-feet" type="number" step="any" value="1" inputmode="decimal" /></label>
+                <label>In <input data-testid="bump-offset-inches" type="number" step="any" value="0" inputmode="decimal" /></label>
+                <label>Width ft <input data-testid="bump-width-feet" type="number" step="any" value="2" inputmode="decimal" /></label>
+                <label>In <input data-testid="bump-width-inches" type="number" step="any" value="0" inputmode="decimal" /></label>
+              </div>
+              <div class="measure">
+                <label>Depth ft <input data-testid="bump-depth-feet" type="number" step="any" value="1" inputmode="decimal" /></label>
+                <label>In <input data-testid="bump-depth-inches" type="number" step="any" value="0" inputmode="decimal" /></label>
+                <label>Side
+                  <select data-testid="bump-side">
+                    <option value="out">Outward</option>
+                    <option value="in">Into the room</option>
+                  </select>
+                </label>
+              </div>
+              <button type="button" data-testid="add-bump">Add bump-out</button>
+            </div>
+          </section>
+
+          <section class="only-details">
+            <h2>Selected piece</h2>
+            <p class="hint" data-testid="selection-readout">Select a piece in the plan to resize it.</p>
+            <div id="module-tools" hidden>
+              <div class="measure">
+                <label>Width in <input data-testid="module-width-inches" type="number" step="any" inputmode="decimal" /></label>
+                <label>Height in <input data-testid="module-height-inches" type="number" step="any" inputmode="decimal" /></label>
+                <label>Depth in <input data-testid="module-depth-inches" type="number" step="any" inputmode="decimal" /></label>
+                <label>Off floor <input data-testid="module-elevation-inches" type="number" step="any" inputmode="decimal" /></label>
+              </div>
+              <p class="hint" data-testid="module-size-label"></p>
+              <div class="row">
+                <button type="button" class="btn btn-accent" data-testid="module-apply">Apply size</button>
+                <button type="button" data-testid="duplicate-selected">Duplicate</button>
+              </div>
+            </div>
+            <div class="row">
+              <button type="button" data-testid="delete-selected">Delete</button>
+            </div>
+          </section>
+
+          <section class="only-send" id="send-panel">
+            <h2>Send to the shop</h2>
+            <p class="hint">Sends your note, a dimensioned floor plan, a 3D preview, and a link that reopens this design. No account and no payment.</p>
+            <form data-testid="submit-form" id="submit-form">
+              <label>Name
+                <input data-testid="submit-name" name="name" autocomplete="name" required />
+              </label>
+              <label>Email
+                <input data-testid="submit-email" name="email" type="email" autocomplete="email" required />
+              </label>
+              <label>Phone <span class="optional">optional</span>
+                <input data-testid="submit-phone" name="phone" type="tel" autocomplete="tel" />
+              </label>
+              <label>Notes
+                <textarea data-testid="submit-notes" name="notes" rows="3" maxlength="4000" placeholder="Anything we should know about this closet?"></textarea>
+              </label>
+              <label class="hp">Company website
+                <input id="company-website" name="company_website" tabindex="-1" autocomplete="off" />
+              </label>
+              <button type="submit" class="btn btn-accent" data-testid="submit-design">Send design to Cugini Woodworking<sup>®</sup></button>
+              <p data-testid="form-status" id="form-status" role="status"></p>
+            </form>
+          </section>
+        </aside>
+      </div>
+
+      <nav class="tabbar" aria-label="Sections">
+        <button type="button" data-testid="tab-room" data-sheet="room">Room</button>
+        <button type="button" data-testid="tab-modules" data-sheet="modules">Pieces</button>
+        <button type="button" data-testid="tab-details" data-sheet="details">Edit</button>
+        <button type="button" data-testid="tab-send" data-sheet="send">Send</button>
+        <button type="button" class="sheet-done" data-testid="sheet-done">Close</button>
+      </nav>
+      <div id="drag-ghost" hidden></div>
+    </div>
+  </body>
 </html>

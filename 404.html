@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Design Your Closet · Cugini Woodworking®</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+  </head>
+  <body>
+    <p><a id="continue" href="index.html">Continue to Design Your Closet</a></p>
+    <script>
+      // Keep this in sync with src/hosting.js. GitHub Pages serves this file
+      // for unknown paths. The hash holds the saved design, so it has to survive.
+      (function () {
+        var hash = location.hash || "";
+        var search = location.search || "";
+        var link = document.getElementById("continue");
+        if (link) link.setAttribute("href", "index.html" + search + hash);
+        var pathname = location.pathname || "/";
+        if (/\/index\.html$/i.test(pathname)) return;
+        var parts = pathname.split("/").filter(Boolean);
+        var host = location.hostname || "";
+        var onGithubProjectPage = host.slice(-11) === ".github.io" && parts.length > 0;
+        var root = onGithubProjectPage ? "/" + parts[0] + "/" : "/";
+        location.replace(root + "index.html" + search + hash);
+      })();
+    </script>
+  </body>
+</html>

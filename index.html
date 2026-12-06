@@ -7,8 +7,8 @@
     <meta name="description" content="Design a custom closet with Cugini Woodworking®. Six short steps, no design experience needed." />
     <title>Design Your Closet · Cugini Woodworking®</title>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-    <script type="module" crossorigin src="./assets/index-CTViqQl2.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DxJl1jja.css">
+    <script type="module" crossorigin src="./assets/index-D_4-tNY-.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwVpc7Du.css">
   </head>
   <body>
     <div id="app" class="app">
@@ -57,7 +57,9 @@
           </div>
           <div class="stage-view">
             <canvas class="plan-canvas" data-testid="plan-canvas" aria-label="Closet floor plan"></canvas>
-            <canvas class="elev-canvas is-inactive" data-testid="elev-canvas" aria-label="Wall elevation"></canvas>
+            <div class="elev-scroll is-inactive" data-testid="elev-scroll">
+              <canvas class="elev-canvas" data-testid="elev-canvas" aria-label="Wall elevation"></canvas>
+            </div>
             <div class="stage-3d is-inactive" data-testid="stage-3d"></div>
             <p class="draw-readout" data-testid="draw-readout" hidden></p>
             <p class="view-hint" data-testid="view-hint"></p>
@@ -123,7 +125,7 @@
           <section class="step-panel" data-panel="3" hidden>
             <h2>What should go on the walls?</h2>
             <button type="button" class="btn btn-accent suggest" data-testid="suggest-layout" data-tour="suggest">Start with a suggested layout</button>
-            <p class="hint">Or tap one piece, then tap the wall it should sit on.</p>
+            <p class="hint">Tap a piece to put it on the selected wall. In the floor plan, drag it onto a wall. In Walls, it goes on the wall you are looking at.</p>
             <div class="module-grid" data-testid="library">
               <button type="button" class="module" data-testid="module-shelf" data-module-type="shelf"><canvas width="120" height="72"></canvas><span>Shelves</span></button>
               <button type="button" class="module" data-testid="module-drawers" data-module-type="drawers"><canvas width="120" height="72"></canvas><span>Drawers</span></button>
@@ -133,18 +135,6 @@
               <button type="button" class="module" data-testid="module-corner" data-module-type="corner"><canvas width="120" height="72"></canvas><span>Corner shelves</span></button>
             </div>
             <p class="empty" data-testid="storage-empty">Nothing on the walls yet.</p>
-            <div id="module-tools" hidden>
-              <p data-testid="selection-readout"></p>
-              <div class="measure">
-                <label>Width in <input data-testid="module-width-inches" type="number" step="any" inputmode="decimal" /></label>
-                <label>Height in <input data-testid="module-height-inches" type="number" step="any" inputmode="decimal" /></label>
-                <label>Depth in <input data-testid="module-depth-inches" type="number" step="any" inputmode="decimal" /></label>
-              </div>
-              <div class="row">
-                <button type="button" data-testid="module-apply">Update size</button>
-                <button type="button" data-testid="delete-selected">Remove</button>
-              </div>
-            </div>
           </section>
 
           <section class="step-panel" data-panel="4" hidden>
@@ -195,6 +185,58 @@
             <button type="button" data-testid="copy-link">Copy link</button>
           </section>
 
+          <section id="inspector" class="inspector" data-testid="inspector" hidden>
+            <div id="opening-editor" data-testid="opening-editor" hidden>
+              <h2 data-testid="opening-title">Door</h2>
+              <p class="hint">Position is the distance from the left end of the wall. Drag the opening along the wall in the floor plan.</p>
+              <div class="measure">
+                <label>From left, feet <input data-testid="opening-pos-feet" type="number" step="any" inputmode="decimal" /></label>
+                <label>Inches <input data-testid="opening-pos-inches" type="number" step="any" inputmode="decimal" /></label>
+              </div>
+              <div class="measure">
+                <label>Width, feet <input data-testid="opening-width-feet" type="number" step="any" inputmode="decimal" /></label>
+                <label>Inches <input data-testid="opening-width-inches" type="number" step="any" inputmode="decimal" /></label>
+              </div>
+              <div class="measure">
+                <label>Height, feet <input data-testid="opening-height-feet" type="number" step="any" inputmode="decimal" /></label>
+                <label>Inches <input data-testid="opening-height-inches" type="number" step="any" inputmode="decimal" /></label>
+              </div>
+              <div class="measure" id="sill-fields" data-testid="sill-fields" hidden>
+                <label>Sill, feet <input data-testid="opening-sill-feet" type="number" step="any" inputmode="decimal" /></label>
+                <label>Inches <input data-testid="opening-sill-inches" type="number" step="any" inputmode="decimal" /></label>
+              </div>
+              <div class="row">
+                <button type="button" class="btn btn-accent" data-testid="opening-apply">Update opening</button>
+                <button type="button" data-testid="delete-opening">Delete</button>
+              </div>
+            </div>
+            <div id="part-editor" data-testid="part-editor" hidden>
+              <h2>Piece size</h2>
+              <p data-testid="selection-readout"></p>
+              <p class="hint">Drag the square handles. Floor plan changes width and depth. Walls changes width and height.</p>
+              <div class="measure">
+                <label>Width, feet <input data-testid="module-width-feet" type="number" step="any" inputmode="decimal" /></label>
+                <label>Inches <input data-testid="module-width-inches" type="number" step="any" inputmode="decimal" /></label>
+              </div>
+              <div class="measure">
+                <label>Height, feet <input data-testid="module-height-feet" type="number" step="any" inputmode="decimal" /></label>
+                <label>Inches <input data-testid="module-height-inches" type="number" step="any" inputmode="decimal" /></label>
+              </div>
+              <div class="measure">
+                <label>Depth, feet <input data-testid="module-depth-feet" type="number" step="any" inputmode="decimal" /></label>
+                <label>Inches <input data-testid="module-depth-inches" type="number" step="any" inputmode="decimal" /></label>
+              </div>
+              <div class="row">
+                <button type="button" class="btn btn-accent" data-testid="module-apply">Update size</button>
+                <button type="button" data-testid="delete-selected">Remove</button>
+              </div>
+            </div>
+            <div id="add-piece" data-testid="add-piece">
+              <h2>Add a piece</h2>
+              <p class="hint">Adds to <strong data-testid="add-target">Wall A</strong>. In the floor plan you can also drag a piece onto a wall.</p>
+              <div class="row" data-testid="add-piece-row"></div>
+            </div>
+          </section>
           <div class="step-nav">
             <button type="button" data-testid="back-step">Back</button>
             <button type="button" class="btn btn-accent" data-testid="next-step">Next</button>

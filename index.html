@@ -7,8 +7,8 @@
     <meta name="description" content="Design a custom closet with Cugini Woodworking®. Six short steps, no design experience needed." />
     <title>Design Your Closet · Cugini Woodworking®</title>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-    <script type="module" crossorigin src="./assets/index-BgCfe8O3.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DTOJx5jR.css">
+    <script type="module" crossorigin src="./assets/index-BYcqjLXS.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DjZ9ueA5.css">
   </head>
   <body>
     <div id="app" class="app">
@@ -63,6 +63,16 @@
             <div class="stage-3d is-inactive" data-testid="stage-3d"></div>
             <p class="draw-readout" data-testid="draw-readout" hidden></p>
             <p class="view-hint" data-testid="view-hint"></p>
+            <div id="render-result" class="render-result" hidden data-testid="render-result">
+              <div class="render-card">
+                <p data-testid="render-caption">Rendering a clearer picture…</p>
+                <img data-testid="render-image" alt="Rendered closet" hidden />
+                <div class="row">
+                  <a data-testid="render-download" download="closet-render.png">Download picture</a>
+                  <button type="button" data-testid="render-close">Back to the design</button>
+                </div>
+              </div>
+            </div>
           </div>
         </main>
 
@@ -133,36 +143,39 @@
               <input data-testid="hang-gap" type="number" min="4" max="12" step="1" inputmode="decimal" />
             </label>
             <button type="button" class="btn btn-accent suggest" data-testid="suggest-layout" data-tour="suggest">Start with a suggested layout</button>
-            <p class="hint">Tap a piece to put it on the selected wall. In the floor plan, drag it onto a wall. In Walls, it goes on the wall you are looking at.</p>
-            <div class="module-grid" data-testid="library">
-              <button type="button" class="module" data-testid="module-shelf" data-module-type="shelf"><canvas width="120" height="72"></canvas><span>Shelves</span></button>
-              <button type="button" class="module" data-testid="module-drawers" data-module-type="drawers"><canvas width="120" height="72"></canvas><span>Drawers</span></button>
-              <button type="button" class="module" data-testid="module-doubleHang" data-module-type="doubleHang"><canvas width="120" height="72"></canvas><span>Double hang</span></button>
-              <button type="button" class="module" data-testid="module-longHang" data-module-type="longHang"><canvas width="120" height="72"></canvas><span>Long hang</span></button>
-              <button type="button" class="module" data-testid="module-shoes" data-module-type="shoes"><canvas width="120" height="72"></canvas><span>Shoe shelves</span></button>
-              <button type="button" class="module" data-testid="module-corner" data-module-type="corner"><canvas width="120" height="72"></canvas><span>Corner shelves</span></button>
+            <div class="big-actions opening-actions" data-testid="library">
+              <button type="button" class="btn btn-accent" data-testid="module-shelf" data-module-type="shelf">Add shelves on this wall</button>
+              <button type="button" data-testid="module-drawers" data-module-type="drawers">Add drawers on this wall</button>
+              <button type="button" data-testid="module-doubleHang" data-module-type="doubleHang">Add double hang on this wall</button>
+              <button type="button" data-testid="module-longHang" data-module-type="longHang">Add long hang on this wall</button>
+              <button type="button" data-testid="module-shoes" data-module-type="shoes">Add shoe shelves on this wall</button>
+              <button type="button" data-testid="module-corner" data-module-type="corner">Add corner shelves on this wall</button>
             </div>
+            <p class="hint">Tap a wall in the list so it lights up, then add the piece. Sections max 3' wide; add another section for more.</p>
+            <div class="wall-list" data-testid="storage-walls"></div>
             <p class="empty" data-testid="storage-empty">Nothing on the walls yet.</p>
           </section>
 
           <section class="step-panel" data-panel="4" hidden>
             <h2>What color are the cabinets?</h2>
-            <div class="swatches" data-testid="swatches">
-              <button type="button" class="swatch" data-finish="white">White</button>
-              <button type="button" class="swatch" data-finish="gray">Gray</button>
-              <button type="button" class="swatch" data-finish="oak">Natural oak</button>
-              <button type="button" class="swatch" data-finish="walnut">Walnut</button>
-              <button type="button" class="swatch" data-finish="espresso">Espresso</button>
-            </div>
+            <p class="hint">Colors are approximate. Match the final board to a physical sample.</p>
+            <div class="swatches" data-testid="swatches"></div>
             <label class="visually-hidden">Finish
-              <select data-testid="finish" id="finish">
-                <option value="white">White</option>
-                <option value="gray">Gray</option>
-                <option value="oak">Natural oak</option>
-                <option value="walnut">Walnut</option>
-                <option value="espresso">Espresso</option>
-              </select>
+              <select data-testid="finish" id="finish"></select>
             </label>
+            <h2>Wall paint</h2>
+            <div class="swatches" data-testid="wall-swatches"></div>
+            <label>Custom wall color
+              <input data-testid="wall-color-custom" type="color" value="#f7f5f2" />
+            </label>
+            <h2>Floor</h2>
+            <div class="swatches" data-testid="floor-swatches"></div>
+            <h2>Hanging rods</h2>
+            <div class="row" data-testid="rod-choice">
+              <button type="button" data-testid="rod-chrome" data-rod="chrome">Chrome</button>
+              <button type="button" data-testid="rod-black" data-rod="black">Matte black</button>
+              <button type="button" data-testid="rod-brass" data-rod="brass">Brass</button>
+            </div>
           </section>
 
           <section class="step-panel" data-panel="5" hidden>
@@ -223,6 +236,22 @@
               <p data-testid="selection-readout"></p>
               <p class="hint">Drag the square handles. Floor plan changes width and depth. Walls changes width and height.</p>
               <p class="hint">Sections max 3' wide; add another section for more.</p>
+              <label>Cabinet doors
+                <select data-testid="module-doors">
+                  <option value="none">No doors</option>
+                  <option value="left">Single door, left hinge</option>
+                  <option value="right">Single door, right hinge</option>
+                  <option value="pair">Pair of doors</option>
+                </select>
+              </label>
+              <label>Rod on this piece
+                <select data-testid="module-rod">
+                  <option value="">Same as the closet</option>
+                  <option value="chrome">Chrome</option>
+                  <option value="black">Matte black</option>
+                  <option value="brass">Brass</option>
+                </select>
+              </label>
               <label>How this piece sits
                 <select data-testid="module-mount">
                   <option value="">Same as the closet</option>

@@ -7,8 +7,8 @@
     <meta name="description" content="Design a custom closet with Cugini Woodworking®. Six short steps, no design experience needed." />
     <title>Design Your Closet · Cugini Woodworking®</title>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-    <script type="module" crossorigin src="./assets/index-DiEVrBff.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CwVpc7Du.css">
+    <script type="module" crossorigin src="./assets/index-BgCfe8O3.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DTOJx5jR.css">
   </head>
   <body>
     <div id="app" class="app">
@@ -112,18 +112,26 @@
 
           <section class="step-panel" data-panel="2" hidden>
             <h2>Where do you walk in?</h2>
-            <p class="hint">Tap a wall in the list so it lights up on the plan, then add the opening.</p>
-            <div class="wall-list" data-testid="opening-walls"></div>
-            <div class="big-actions">
+            <div class="big-actions opening-actions">
               <button type="button" class="btn btn-accent" data-testid="add-door">Add a door on this wall</button>
               <button type="button" data-testid="add-window">Add a window on this wall</button>
               <button type="button" data-testid="add-bump">Add a wall jog</button>
             </div>
+            <p class="hint">Tap a wall in the list so it lights up on the plan, then add the opening.</p>
+            <div class="wall-list" data-testid="opening-walls"></div>
             <p class="hint">A wall jog is a small notch, like a chimney or a pipe chase. Closet people sometimes call it a bump-out.</p>
           </section>
 
           <section class="step-panel" data-panel="3" hidden>
             <h2>What should go on the walls?</h2>
+            <p class="hint">Wall-hung looks lighter and makes the floor easy to clean. Floor units sit on a base.</p>
+            <div class="row" data-testid="mount-choice">
+              <button type="button" data-testid="mount-floor" data-mount="floor">Floor units</button>
+              <button type="button" data-testid="mount-wall" data-mount="wall">Wall-hung units</button>
+            </div>
+            <label data-testid="hang-gap-label">Gap above the floor, inches
+              <input data-testid="hang-gap" type="number" min="4" max="12" step="1" inputmode="decimal" />
+            </label>
             <button type="button" class="btn btn-accent suggest" data-testid="suggest-layout" data-tour="suggest">Start with a suggested layout</button>
             <p class="hint">Tap a piece to put it on the selected wall. In the floor plan, drag it onto a wall. In Walls, it goes on the wall you are looking at.</p>
             <div class="module-grid" data-testid="library">
@@ -214,6 +222,17 @@
               <h2>Piece size</h2>
               <p data-testid="selection-readout"></p>
               <p class="hint">Drag the square handles. Floor plan changes width and depth. Walls changes width and height.</p>
+              <p class="hint">Sections max 3' wide; add another section for more.</p>
+              <label>How this piece sits
+                <select data-testid="module-mount">
+                  <option value="">Same as the closet</option>
+                  <option value="floor">Floor unit</option>
+                  <option value="wall">Wall-hung</option>
+                </select>
+              </label>
+              <label data-testid="module-gap-label">Gap above the floor, inches
+                <input data-testid="module-hang-gap" type="number" min="4" max="12" step="1" inputmode="decimal" />
+              </label>
               <div class="measure">
                 <label>Width, feet <input data-testid="module-width-feet" type="number" step="any" inputmode="decimal" /></label>
                 <label>Inches <input data-testid="module-width-inches" type="number" step="any" inputmode="decimal" /></label>

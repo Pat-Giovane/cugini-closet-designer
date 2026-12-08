@@ -3,12 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
-    <meta name="theme-color" content="#2c2825" />
+    <meta name="theme-color" content="#1f3a5f" />
     <meta name="description" content="Design a custom closet with Cugini Woodworking®. Six short steps, no design experience needed." />
     <title>Design Your Closet · Cugini Woodworking®</title>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-    <script type="module" crossorigin src="./assets/index-PpT6oa-G.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BBu45lpt.css">
+    <script type="module" crossorigin src="./assets/index-Dab-1HUW.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CtQgCQag.css">
   </head>
   <body>
     <div id="app" class="app">
@@ -55,6 +55,7 @@
             <button type="button" data-testid="zoom-out" aria-label="Zoom out">−</button>
             <button type="button" data-testid="zoom-in" aria-label="Zoom in">+</button>
             <button type="button" data-testid="fit-view">Fit</button>
+            <button type="button" class="plan-size" data-testid="plan-size" aria-pressed="false">Larger plan</button>
             <button type="button" data-testid="move-tool" aria-pressed="false">Move</button>
             <div class="pan-pad" data-testid="pan-pad" aria-label="Move the plan">
               <button type="button" data-testid="pan-up" data-pan="0,-80" aria-label="Move up">↑</button>
@@ -216,7 +217,16 @@
                 <textarea data-testid="submit-notes" name="notes" rows="3" maxlength="4000" placeholder="Example: the door swings into the bedroom."></textarea>
               </label>
               <input id="botcheck" name="botcheck" type="checkbox" tabindex="-1" autocomplete="off" style="display:none" />
-              <button type="submit" class="btn btn-accent" data-testid="submit-design">Send design to Cugini Woodworking<sup>®</sup></button>
+              <div class="row save-actions">
+                <button type="submit" class="btn btn-accent" data-testid="submit-design">Send design to Cugini Woodworking<sup>®</sup></button>
+                <button type="button" class="btn btn-accent" data-testid="save-pdf">Save design</button>
+              </div>
+              <p class="hint">Save design downloads a PDF for your files. It is not sent to the shop.</p>
+              <div class="row">
+                <button type="button" class="btn-quiet" data-testid="save-json">Save design file (.json)</button>
+                <button type="button" class="btn-quiet" data-testid="open-json">Open saved design</button>
+              </div>
+              <input id="open-json-file" data-testid="open-json-file" type="file" accept="application/json,.json" hidden />
               <p data-testid="form-status" role="status"></p>
             </form>
             <label class="share-label">Design link

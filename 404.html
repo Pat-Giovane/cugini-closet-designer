@@ -11,7 +11,9 @@
       // Keep this in sync with src/hosting.js. GitHub Pages serves this file
       // for unknown paths. The hash holds the saved design, so it has to survive.
       (function () {
-        var hash = location.hash || "";
+        var href = location.href || "";
+        var hashAt = href.indexOf("#");
+        var hash = hashAt === -1 ? (location.hash || "") : href.slice(hashAt);
         var search = location.search || "";
         var link = document.getElementById("continue");
         if (link) link.setAttribute("href", "index.html" + search + hash);

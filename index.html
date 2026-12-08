@@ -7,8 +7,8 @@
     <meta name="description" content="Design a custom closet with Cugini Woodworking®. Six short steps, no design experience needed." />
     <title>Design Your Closet · Cugini Woodworking®</title>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-    <script type="module" crossorigin src="./assets/index-JW8U4OoP.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-j7nWwnVb.css">
+    <script type="module" crossorigin src="./assets/index-CrQugaZd.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-B-Rmeqzb.css">
   </head>
   <body>
     <div id="app" class="app">
@@ -55,6 +55,13 @@
             <button type="button" data-testid="zoom-out" aria-label="Zoom out">−</button>
             <button type="button" data-testid="zoom-in" aria-label="Zoom in">+</button>
             <button type="button" data-testid="fit-view">Fit</button>
+            <button type="button" data-testid="move-tool" aria-pressed="false">Move</button>
+            <div class="pan-pad" data-testid="pan-pad" aria-label="Move the plan">
+              <button type="button" data-testid="pan-up" data-pan="0,-80" aria-label="Move up">↑</button>
+              <button type="button" data-testid="pan-left" data-pan="80,0" aria-label="Move left">←</button>
+              <button type="button" data-testid="pan-down" data-pan="0,80" aria-label="Move down">↓</button>
+              <button type="button" data-testid="pan-right" data-pan="-80,0" aria-label="Move right">→</button>
+            </div>
             <p class="summary" data-testid="summary"></p>
           </div>
           <div class="stage-view">
@@ -65,14 +72,21 @@
             <div class="stage-3d is-inactive" data-testid="stage-3d"></div>
             <p class="draw-readout" data-testid="draw-readout" hidden></p>
             <p class="view-hint" data-testid="view-hint"></p>
+            <div class="view-tools" data-testid="view-tools" hidden>
+              <label class="check"><input data-testid="auto-hide-walls" type="checkbox" checked /> Hide walls facing you</label>
+              <div class="wall-visibility" data-testid="wall-visibility"></div>
+            </div>
             <div id="render-result" class="render-result" hidden data-testid="render-result">
-              <div class="render-card">
-                <p data-testid="render-caption">Rendering a clearer picture…</p>
-                <img data-testid="render-image" alt="Rendered closet" hidden />
+              <div class="render-views" data-testid="render-views">
+                <button type="button" data-testid="view-front">Front</button>
+                <button type="button" data-testid="view-left">Left</button>
+                <button type="button" data-testid="view-right">Right</button>
+                <button type="button" data-testid="view-top">Top</button>
+                <button type="button" data-testid="view-reset">Reset</button>
               </div>
               <div class="render-actions">
                 <button type="button" data-testid="render-close">Back to design</button>
-                <a class="btn btn-accent" data-testid="render-download" download="closet-render.png">Download image</a>
+                <button type="button" class="btn btn-accent" data-testid="render-download">Download image</button>
               </div>
             </div>
           </div>
